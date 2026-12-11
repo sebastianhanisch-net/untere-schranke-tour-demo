@@ -1,0 +1,8 @@
+serie: geprüft, bisher 35 Einträge, 0 Fehler, 96 s
+torus: geprüft, bisher 41 Einträge, 0 Fehler, 98 s
+liste: geprüft, bisher 51 Einträge, 0 Fehler, 99 s
+budget30: geprüft, bisher 61 Einträge, 0 Fehler, 99 s
+abstimmung: geprüft, bisher 65 Einträge, 0 Fehler, 131 s
+lang: geprüft, bisher 66 Einträge, 0 Fehler, 144 s
+presets: geprüft, bisher 67 Einträge, 0 Fehler, 153 s
+GESAMT: 70 Einträge geprüft, 0 Fehler

@@ -1,0 +1,24 @@
+DP Messreihe n = 20: 100 Karten, 0 Fehler, 39 s
+DP Torus n = 20: 20 Karten, bisher 0 Fehler, 47 s
+CP-SAT gleich n = 50 Seed 100000: bewiesen True, Wert 57334, eingefroren 57334, 48 s
+CP-SAT gleich n = 50 Seed 100001: bewiesen True, Wert 49071, eingefroren 49071, 48 s
+CP-SAT cluster n = 50 Seed 100000: bewiesen True, Wert 26825, eingefroren 26825, 49 s
+CP-SAT cluster n = 50 Seed 100001: bewiesen True, Wert 25236, eingefroren 25236, 49 s
+CP-SAT cluster_eng n = 50 Seed 100000: bewiesen True, Wert 26164, eingefroren 26164, 49 s
+CP-SAT cluster_eng n = 50 Seed 100001: bewiesen True, Wert 25235, eingefroren 25235, 50 s
+CP-SAT gitter n = 50 Seed 100000: bewiesen True, Wert 56712, eingefroren 56712, 50 s
+CP-SAT gitter n = 50 Seed 100001: bewiesen True, Wert 58371, eingefroren 58371, 50 s
+CP-SAT netz n = 50 Seed 100000: bewiesen True, Wert 28792, eingefroren 28792, 50 s
+CP-SAT netz n = 50 Seed 100001: bewiesen True, Wert 30510, eingefroren 30510, 51 s
+CP-SAT gleich n = 100 Seed 100000: bewiesen True, Wert 76145, eingefroren 76145, 58 s
+CP-SAT gleich n = 100 Seed 100001: bewiesen True, Wert 80638, eingefroren 80638, 60 s
+CP-SAT cluster n = 100 Seed 100000: bewiesen True, Wert 44674, eingefroren 44674, 64 s
+CP-SAT cluster n = 100 Seed 100001: bewiesen True, Wert 46878, eingefroren 46878, 66 s
+CP-SAT cluster_eng n = 100 Seed 100000: bewiesen True, Wert 23335, eingefroren 23335, 67 s
+CP-SAT cluster_eng n = 100 Seed 100001: bewiesen True, Wert 27008, eingefroren 27008, 69 s
+CP-SAT gitter n = 100 Seed 100000: bewiesen True, Wert 85391, eingefroren 85391, 79 s
+CP-SAT gitter n = 100 Seed 100001: bewiesen True, Wert 84369, eingefroren 84369, 129 s
+CP-SAT netz n = 100 Seed 100000: bewiesen True, Wert 34101, eingefroren 34101, 131 s
+CP-SAT netz n = 100 Seed 100001: bewiesen True, Wert 36697, eingefroren 36697, 132 s
+Ohne Beweis im Zeitlimit (CP-SAT): 0
+GESAMT: 140 Prüfungen, 0 Fehler
