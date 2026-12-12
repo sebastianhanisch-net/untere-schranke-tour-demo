@@ -120,6 +120,21 @@ Weiter unten: Experimente zu den **Preisen je Ort**, zur Frage, **welche Karte w
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/rundreise-untere-schranke-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Gesucht ist die kürzeste **Rundreise**: ein Weg, der jeden Ort besucht und zum Start zurückkehrt. Eine gute Tour findet man schnell, die kürzeste kennt man meistens nicht. Eine **untere Schranke** ist eine Zahl, unter die keine Rundreise kommt.
+
+Liegt die eigene Tour nur knapp über der Schranke, ist sie höchstens so viel zu lang, ohne dass man die kürzeste kennt. Die Schranke entsteht aus einer leichteren Aufgabe, die nie mehr kostet als die Rundreise. Die Demo stellt sechs solche Aufgaben nebeneinander, von der Zuordnung bis zur feinen **Held-Karp-Schranke**.
+
+Welche der einfachen Schranken genauer ist, hängt an der Karte; wie nah die Preise an die Held-Karp-Schranke kommen, an der Regel für ihre Schritte. Alle Karten sind erfunden, Hin- und Rückweg sind gleich lang; die Aussagen gelten nur dafür.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/rundreise-untere-schranke-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert eine untere Schranke", expanded=True):
     st.markdown(
         """
@@ -474,6 +489,30 @@ Idee, Modell, Code und Erklärtexte sind KI-gestützt entstanden; geprüft wurde
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/rundreise-untere-schranke-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Orte und Abstände $d_{ij} = d_{ji} \ge 0$. Gesucht ist die Länge $L^*$ der kürzesten Rundreise; jede Methode liefert eine Zahl, die höchstens so groß ist wie $L^*$ (eine untere Schranke). Das lineare Programm darf jeder Kante einen Anteil zwischen 0 und 1 geben.
+
+| Symbol | Bedeutung |
+|---|---|
+| $d_{ij}$ | Abstand zwischen Ort $i$ und Ort $j$ (aufgerundete Luftlinie) |
+| $L^*$ | Länge der kürzesten Rundreise |
+| $S$ | bei $\delta(S)$ eine Gruppe von Orten; im Satz zum Zertifikat dagegen der Wert einer Schranke |
+| $V$ | Menge aller Orte |
+| $x_{ij}$, $x_e$ | Anteil, mit dem die Kante $e = \{i,j\}$ zwischen $i$ und $j$ benutzt wird (1 = benutzt, 0 = nicht benutzt) |
+| $\delta(i)$, $\delta(S)$ | Kanten am Ort $i$ bzw. Kanten, die die Gruppe $S$ verlassen |
+| $\pi_i$ | Preis des Ortes $i$ |
+| $T$, $\deg_T(i)$ | ein 1-Baum bzw. die Zahl seiner Kanten am Ort $i$ |
+| $L(\pi)$ | Wert des billigsten 1-Baums mit den Preisen $\pi$, abzüglich $2\sum_i \pi_i$ (eine untere Schranke) |
+| $g_i$, $\bar g$ | Abweichung des Grades vom Sollwert 2 bzw. die geglättete Richtung des Schritts |
+| $t_k$, $K$ | Schrittweite im $k$-ten Schritt bzw. Zahl der 1-Bäume (Budget) |
+| $w_0$, $U$, $\lambda$ | Wert des 1-Baums ohne Preise; Länge einer bekannten Tour; Faktor der Polyak-Regel |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/rundreise-untere-schranke-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind $n$ Orte und Abstände $d_{ij} = d_{ji} \ge 0$. Gesucht ist die Länge der kürzesten Rundreise, hier $L^*$; jede Methode liefert eine Zahl $S \le L^*$.
@@ -520,5 +559,5 @@ st.markdown("---")
 st.caption(
     "Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – "
     "Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). "
-    "Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html)."
+    "Mehr zur Reihe: [Rundreise: Start, Schranke, Beweis, Einbahn](https://sebastianhanisch.net/konzepte-rundreise.html)."
 )
