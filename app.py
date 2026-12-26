@@ -469,7 +469,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 **Annahmen**
 
 * Erfundene Karten, Abstände als aufgerundete Luftlinie (ganze Zahlen), Hin- und Rückweg gleich lang.
-* Der Wert „1-Baum mit allen Preisen am besten gewählt“ ist nach der Literatur gleich dem Wert des Subtour-LP. Der Beweis wurde hier nicht im Original gelesen; nachgemessen ist nur, dass kein Lauf darüber kam und viele ihn erreichten.
+* Der Wert „1-Baum mit allen Preisen am besten gewählt“ ist gleich dem Wert des Subtour-LP (Satz von Held und Karp, Quelle unter „📐 Mathematische Formulierung“); nachgemessen ist, dass kein Lauf darüber kam und viele ihn erreichten.
 
 **Grenzen**
 
@@ -515,15 +515,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind $n$ Orte und Abstände $d_{ij} = d_{ji} \ge 0$. Gesucht ist die Länge der kürzesten Rundreise, hier $L^*$; jede Methode liefert eine Zahl $S \le L^*$.
-
-| Symbol | Bedeutung |
-|---|---|
-| $x_{ij}$ | Anteil, mit dem die Kante zwischen $i$ und $j$ benutzt wird |
-| $\delta(i)$, $\delta(S)$ | Kanten am Ort $i$ bzw. Kanten, die die Gruppe $S$ verlassen |
-| $\pi_i$ | Preis des Ortes $i$ |
-| $\deg_T(i)$ | Zahl der Kanten am Ort $i$ im 1-Baum $T$ |
-
 **Subtour-LP** (Dantzig-Fulkerson-Johnson ohne Ganzzahligkeit):
 """
     )
@@ -551,7 +542,7 @@ Der feste Schritt (nur auf den kleinen Karten) nimmt $t_k = 1$ ohne Glättung.
 
 **Zertifikat** einer Tour der Länge $L$ mit Schranke $S > 0$: Sie ist höchstens $(L - S)/S$ länger als die kürzeste, weil $L^* \ge S$.
 
-**Literatur** (Angaben nach Kurzfassungen, nicht im Original geprüft): M. Held und R. M. Karp, *The traveling-salesman problem and minimum spanning trees*, Operations Research 18, 1970. D. S. Johnson, L. A. McGeoch und E. E. Rothberg, SODA 1996: Auf vielen Arten zufälliger Instanzen liege die kürzeste Tour im Mittel weniger als 0,8 % über dieser Schranke (ein Erfahrungswert, kein Satz). J. Beardwood, J. H. Halton und J. M. Hammersley, 1959: Grenzwert der Tourlänge für zufällige Punkte; die Konstante ist nur aus Simulationen bekannt.
+**Literatur.** M. Held und R. M. Karp, *The traveling-salesman problem and minimum spanning trees*, Operations Research 18 (1970), und Teil II, Mathematical Programming 1 (1971): die Schranke aus 1-Bäumen mit Preisen und ihre Gleichwertigkeit mit dem Subtour-LP, zitiert nach M. X. Goemans und D. J. Bertsimas, *Survivable networks, linear programming relaxations and the parsimonious property*, Mathematical Programming 60 (1993), Abschnitte 3 und 4. Das exakte Held-Karp-Verfahren (dynamische Programmierung, 1962) nach G. J. Woeginger, *Exact algorithms for NP-hard problems*, Optima 68 (2002). D. S. Johnson und L. A. McGeoch, *Experimental Analysis of Heuristics for the STSP* (Buchkapitel 2002, gelesen als fast endgültiger Entwurf), Abschnitt 2.3: Auf den Testinstanzen mit mindestens 1.000 Städten und bekanntem Optimum lag die kürzeste Tour typisch weniger als 1 % über der Held-Karp-Schranke, höchstens 1,74 % (ein Erfahrungswert, kein Satz). Die Polyak-Regel hier ist an die Polyak-Schrittweite angelehnt (S. Boyd, *Subgradient Methods*, Abschnitt 4): Statt des Optimalwerts steht die Länge $U$ einer Tour im Zähler, und $\lambda$ wird halbiert. J. Beardwood, J. H. Halton und J. M. Hammersley, 1959: Es gibt den Grenzwert der Tourlänge für zufällige Punkte (zitiert nach S. Steinerberger, arXiv:1311.6338); die Zahl 0,7124 stammt aus Simulationen (so N. J. Cerf u. a., arXiv:cond-mat/9607080). Die Originale von Held und Karp sowie von Beardwood, Halton und Hammersley sind nicht selbst gelesen.
 """
     )
 

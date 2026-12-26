@@ -16,7 +16,7 @@ Eine gute Tour findet man schnell. Ob sie gut **ist**, weiß man damit noch nich
 * **Zertifikat** einer Tour der Länge L mit Schranke S: höchstens (L − S) / S länger als die kürzeste. **Lücke** der Schranke: (kürzeste Tour − S) / kürzeste Tour.
 * **Zuordnung:** jeder Ort bekommt genau einen Nachfolger und ist selbst genau einmal Nachfolger, kleine Kreise sind erlaubt. **Spannbaum:** alles verbinden ohne Kreis. **1-Baum:** Spannbaum ohne den Ort Nummer 0, dazu dessen zwei kürzeste Kanten.
 * **1-Baum mit Preisen:** Kantenkosten d(i,j) + π(i) + π(j), davon 2·Σπ abgezogen. Für jedes π eine Schranke; der beste Wert ist die **Held-Karp-Schranke** (1970). Nicht zu verwechseln mit dem exakten Held-Karp-Verfahren (dynamische Programmierung, 1962).
-* **Grad-LP:** jeder Ort Grad 2, Kanten zwischen 0 und 1. **Subtour-LP:** zusätzlich muss jede Gruppe von Orten mindestens zweimal mit dem Rest verbunden sein. Nach der Literatur ist sein Wert gleich der Held-Karp-Schranke (Beweis hier nicht im Original gelesen).
+* **Grad-LP:** jeder Ort Grad 2, Kanten zwischen 0 und 1. **Subtour-LP:** zusätzlich muss jede Gruppe von Orten mindestens zweimal mit dem Rest verbunden sein. Sein Wert ist gleich der Held-Karp-Schranke (Satz von Held und Karp, zitiert nach Goemans und Bertsimas 1993, Abschnitte 3 und 4; Angaben unter „Ehrliche Grenzen“).
 
 Formeln im 📐-Expander der App.
 
@@ -231,10 +231,10 @@ A(13,6), B(8,2), C(2,10), D(1,6), E(3,1), F(13,5), G(0,4): Spannbaum 26, Zuordnu
 
 * Nur erfundene Karten mit gleich langem Hin- und Rückweg, höchstens 200 Orte; bei 200 Orten je Kartenform höchstens 10 Karten.
 * Die Prozentzahlen gelten für diese fünf Kartenformen. Auf anderen Instanzen können alle Schranken weiter daneben liegen.
-* Die Schrittregeln sind nur mit 1000 1-Bäumen und nur auf Karten mit 100 und 200 Orten abgestimmt. Andere Regeln aus der Literatur (zum Beispiel Volgenant und Jonker) sind nicht gebaut.
+* Die Schrittregeln sind nur mit 1000 1-Bäumen und nur auf Karten mit 100 und 200 Orten abgestimmt. Andere Regeln aus der Literatur sind nicht gebaut.
 * Die kürzeste Tour wird in der App nur bis 100 Orte beim Klick gesucht, mit 5 s Zeitgrenze für den Löser; bei 200 Orten ist sie nur für die Karten der Presets und für 48 der 50 Karten der Messreihe vorgerechnet.
 * Die exakten Werte kommen von HiGHS. Ein zweites Verfahren hat nur einen Teil nachgerechnet: alle 100 Karten der Messreihe und alle 20 Torus-Karten mit 20 Orten (dynamische Programmierung) und je zwei Karten je Kartenform mit 50 und 100 Orten (CP-SAT), zusammen 140 ohne Abweichung (`tools/ust_zweitpruefung_ausgabe.txt`). Die Karten mit 200 Orten sind nicht gegengeprüft.
-* Die Literaturangaben (Held und Karp 1970; Johnson, McGeoch und Rothberg 1996; Beardwood, Halton und Hammersley 1959) stammen aus Kurzfassungen und wurden nicht im Original geprüft.
+* Literatur: Die Gleichheit von Held-Karp-Schranke und Subtour-LP (M. Held und R. M. Karp, 1970 und 1971) ist zitiert nach M. X. Goemans und D. J. Bertsimas, *Survivable networks, linear programming relaxations and the parsimonious property*, Mathematical Programming 60 (1993), Abschnitte 3 und 4. Zum Abstand zwischen kürzester Tour und Held-Karp-Schranke (ein Erfahrungswert, kein Satz): D. S. Johnson und L. A. McGeoch, *Experimental Analysis of Heuristics for the STSP* (Buchkapitel 2002, gelesen als [fast endgültiger Entwurf](http://archive.dimacs.rutgers.edu/Challenges/TSP/papers/stspchap.pdf)), Abschnitt 2.3: auf den Testinstanzen mit mindestens 1.000 Städten und bekanntem Optimum typisch weniger als 1 %, höchstens 1,74 %. Das exakte Held-Karp-Verfahren von 1962 nach G. J. Woeginger, Optima 68 (2002); Polyak-Schrittweite nach S. Boyd, *Subgradient Methods*, Abschnitt 4; Grenzwert von Beardwood, Halton und Hammersley (1959) zitiert nach S. Steinerberger, arXiv:1311.6338, die Konstante 0,7124 aus Simulationen nach N. J. Cerf u. a., arXiv:cond-mat/9607080. Die Originale von Held und Karp sowie von Beardwood, Halton und Hammersley sind nicht selbst gelesen.
 * Idee, Modell, Code und Erklärtexte sind KI-gestützt entstanden; geprüft wurde mit automatischen Tests und in Stichproben.
 
 ## Befunde und Korrekturen gegenüber dem Plan
